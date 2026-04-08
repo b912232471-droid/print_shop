@@ -1,0 +1,100 @@
+﻿curl.exe :   % Total    % Received % Xferd 
+ Average Speed  Time    Time    Time   Curr
+ent
+所在位置 行:1 字符: 1
++ curl.exe -v --connect-timeout 10 "https:/
+/gateway.diadi.cn/api/parse? ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified 
+   : (  % Total    % ... Time   Current:S  
+  tring) [], RemoteException
+    + FullyQualifiedErrorId : NativeComman 
+   dError
+ 
+                                 Dload  Upl
+oad  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0    
+  0                              0* Host ga
+teway.diadi.cn:443 was resolved.
+* IPv6: (none)
+* IPv4: 198.18.0.77
+*   Trying 198.18.0.77:443...
+* schannel: disabled automatic use of clien
+t certificate
+* ALPN: curl offers http/1.1
+* ALPN: server accepted http/1.1
+* Established connection to gateway.diadi.c
+n (198.18.0.77 port 443) from 198.18.0.1 po
+rt 63286 
+
+  0      0   0      0   0      0      0    
+  0           00:01              0* using H
+TTP/1.x
+> GET /api/parse?app_id=88030298 HTTP/1.1
+
+> Host: gateway.diadi.cn
+
+> User-Agent: curl/8.18.0
+
+> Accept: */*
+
+> 
+
+* Request completely sent off
+* schannel: remote party requests renegotia
+tion
+* schannel: renegotiating SSL/TLS connectio
+n
+* schannel: SSL/TLS connection renegotiated
+* schannel: remote party requests renegotia
+tion
+* schannel: renegotiating SSL/TLS connectio
+n
+* schannel: SSL/TLS connection renegotiated
+< HTTP/1.1 403 Forbidden
+
+< Server: Tengine
+
+< Content-Type: application/json;charset=UT
+F-8
+
+< Content-Length: 63
+
+< Connection: keep-alive
+
+< Date: Wed, 08 Apr 2026 05:47:22 GMT
+
+< Via: cache8.l2cn8633[76,76,403-1280,M], c
+ache48.l2cn8633[78,0], cache25.cn8877[106,1
+05,403-1280,M], cache16.cn8877[108,0]
+
+< Ali-Swift-Global-Savetime: 1775627242
+
+< X-Cache: MISS TCP_MISS dirn:-2:-2
+
+< X-Swift-Error: orig response 4XX error
+
+< X-Swift-SaveTime: Wed, 08 Apr 2026 05:47:
+22 GMT
+
+< X-Swift-CacheTime: 0
+
+< Timing-Allow-Origin: *
+
+< EagleId: 7587fba417756272420477656e
+
+< 
+
+{ [63 bytes data]
+
+100     63 100     63   0      0     53    
+  0   00:01   00:01             53
+100     63 100     63   0      0     53    
+  0   00:01   00:01             53
+100     63 100     63   0      0     53    
+  0   00:01   00:01             53
+* Connection #0 to host gateway.diadi.cn:44
+3 left intact
+{"code":40300,"data":null,"message":"鎮ㄦ病鏈夋潈闄愯繖涔堝仛"}

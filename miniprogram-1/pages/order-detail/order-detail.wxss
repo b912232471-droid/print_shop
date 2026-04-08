@@ -1,0 +1,80 @@
+page {
+  background: transparent;
+}
+
+.status-card {
+  text-align: center;
+  padding: 38rpx 28rpx;
+  background: linear-gradient(135deg, #e4f3ff, #f0f5ff);
+}
+
+.status-emoji { display: block; font-size: 96rpx; margin-bottom: 12rpx; }
+.status-title { display: block; font-size: 36rpx; font-weight: 900; color: #1f2937; margin-bottom: 8rpx; }
+.status-desc { display: block; font-size: 24rpx; font-weight: 700; color: #475569; }
+
+.code-card {
+  padding: 24rpx 22rpx;
+}
+
+.code-row { display: flex; align-items: center; gap: 16rpx; }
+.divider { width: 2rpx; height: 72rpx; background: #e2e8f0; }
+
+.code-label { display: block; font-size: 22rpx; font-weight: 800; color: #475569; }
+.code-value { display: block; font-size: 42rpx; font-weight: 900; color: #111827; font-family: 'SFMono-Regular','Courier New', monospace; }
+.code-value.accent { color: #5c7cfa; }
+
+.info-card { padding: 24rpx; }
+.card-title { font-size: 26rpx; font-weight: 900; color: #1f2937; margin-bottom: 14rpx; }
+.info-list { display: flex; flex-direction: column; gap: 14rpx; }
+.info-row { display: flex; justify-content: space-between; align-items: center; gap: 12rpx; }
+.info-label { font-size: 24rpx; font-weight: 800; color: #475569; }
+.info-value { font-size: 24rpx; font-weight: 800; color: #111827; text-align: right; }
+
+.files-card { padding: 24rpx; }
+.file-list { display: flex; flex-direction: column; gap: 12rpx; }
+.file-item {
+  padding: 18rpx 14rpx;
+  border: 2rpx dashed #d7e3ff;
+  border-radius: 14rpx;
+  background: #f9fbff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+.file-info { display: flex; align-items: center; gap: 12rpx; flex: 1; }
+.file-emoji { font-size: 38rpx; }
+.file-name { font-size: 24rpx; font-weight: 800; color: #1f2937; word-break: break-all; }
+.file-preview { font-size: 22rpx; font-weight: 800; color: #5c7cfa; white-space: nowrap; }
+
+.total-card { padding: 24rpx 22rpx; background: linear-gradient(135deg, #c7f2ff, #d6fbe6); }
+.total-row { display: flex; justify-content: space-between; align-items: center; }
+.total-label { font-size: 26rpx; font-weight: 900; color: #1f2937; }
+.total-amount { font-size: 46rpx; font-weight: 900; color: #111827; }
+
+.actions {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 14rpx;
+}
+
+.actions button {
+  flex: 1;
+  height: 92rpx;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.actions .ghost {
+  background: #f8fafc;
+  color: #1f2937;
+  border: 2rpx solid #e2e8f0;
+}
+
+.actions .primary {
+  background: linear-gradient(135deg, #5c7cfa, #7dd3fc);
+  color: #fff;
+  border: none;
+  box-shadow: 0 14rpx 24rpx rgba(92, 124, 250, 0.25);
+}

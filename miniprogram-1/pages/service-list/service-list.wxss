@@ -1,0 +1,96 @@
+page {
+  background: transparent;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 22rpx;
+  border-radius: 18rpx;
+  background: #f4f7ff;
+  border: 2rpx solid #d7e3ff;
+  box-shadow: 0 8rpx 18rpx rgba(15, 23, 42, 0.08);
+}
+
+.category-emoji {
+  font-size: 46rpx;
+}
+
+.category-title {
+  font-size: 34rpx;
+  font-weight: 900;
+  color: #1f2937;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 12rpx;
+}
+
+.service-card {
+  padding: 22rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.tone-0 { background: linear-gradient(135deg, #e7e9ff, #d8ddff); }
+.tone-1 { background: linear-gradient(135deg, #e5fbff, #d4f1ff); }
+.tone-2 { background: linear-gradient(135deg, #e5fbf0, #d3f7e0); }
+.tone-3 { background: linear-gradient(135deg, #fff5e3, #ffe7c7); }
+
+.service-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.service-text { flex: 1; display: flex; flex-direction: column; gap: 6rpx; }
+.service-name { font-size: 30rpx; font-weight: 900; color: #111827; }
+.service-desc { font-size: 24rpx; color: #4b5563; line-height: 1.5; }
+
+.price-pill {
+  padding: 12rpx 16rpx;
+  border-radius: 14rpx;
+  background: #ffffff;
+  border: 2rpx solid #d7e3ff;
+  font-weight: 900;
+  font-size: 26rpx;
+  color: #1f2937;
+  box-shadow: 0 6rpx 14rpx rgba(15, 23, 42, 0.08);
+}
+
+.service-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22rpx;
+  color: #556070;
+  font-weight: 700;
+}
+
+.arrow {
+  font-size: 26rpx;
+  font-weight: 900;
+  color: #5c7cfa;
+}
+
+.empty-state {
+  padding: 120rpx 0;
+  text-align: center;
+}
+
+.empty-emoji {
+  display: block;
+  font-size: 100rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #4b5563;
+}

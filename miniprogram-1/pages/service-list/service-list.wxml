@@ -1,0 +1,41 @@
+﻿<glass-nav title="服务列表"></glass-nav>
+<view class="page-shell">
+  <view class="section-head motion-fade-up">
+    <view class="category-chip">
+      <text class="category-emoji">{{categoryEmoji[categoryName]}}</text>
+      <text class="category-title">{{categoryName}}服务</text>
+    </view>
+    <text class="section-subtitle">挑一个更合适的打印方案</text>
+  </view>
+
+  <view class="service-list">
+    <view 
+      class="glass-card service-card tone-{{index % 4}} card-pressable motion-fade-up"
+      wx:for="{{services}}"
+      wx:key="id"
+      wx:for-index="index"
+      bindtap="goBooking"
+      data-service="{{item}}"
+      style="animation-delay: {{index * 60}}ms;"
+    >
+      <view class="service-row">
+        <view class="service-text">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc" wx:if="{{item.description}}">{{item.description}}</text>
+        </view>
+        <view class="price-pill">
+          <text class="price-value">￥{{item.price}}</text>
+        </view>
+      </view>
+      <view class="service-foot">
+        <text class="service-tip">支持多尺寸 · 自动识别单双面</text>
+        <text class="arrow">↗</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{services.length === 0}}">
+    <text class="empty-emoji">📄</text>
+    <text class="empty-text">暂无 {{categoryName}} 服务</text>
+  </view>
+</view>

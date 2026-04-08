@@ -1,0 +1,148 @@
+﻿<glass-nav title="个人中心"></glass-nav>
+<view class="brutal-page">
+  <!-- Header -->
+  <view class="brutal-header">
+    <text class="brutal-title">我的</text>
+  </view>
+
+  <!-- User Card -->
+  <view class="brutal-card user-brutal-card">
+    <view class="user-section">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <view class="user-avatar-brutal">
+          <image src="{{userInfo.avatarUrl || '/images/avatar.png'}}" mode="aspectFill"></image>
+        </view>
+      </button>
+      <view class="user-details">
+        <view class="user-name-wrapper" bindtap="editNickname">
+          <text class="user-name-brutal" wx:if="{{userInfo.username}}">{{userInfo.username}}</text>
+          <text class="user-name-placeholder" wx:else>点击设置昵称</text>
+          <text class="edit-icon" wx:if="{{userInfo.username}}">✎</text>
+        </view>
+        <view class="user-phone-wrapper" bindtap="editPhone">
+          <text class="user-phone-brutal" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
+          <text class="user-phone-placeholder" wx:else>点击绑定手机号</text>
+          <text class="edit-icon-small" wx:if="{{userInfo.phone}}">✎</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Stats Grid -->
+  <view class="stats-brutal-grid">
+    <view class="brutal-card stat-brutal-card yellow" bindtap="goOrders" data-tab="1">
+      <text class="stat-num">{{orderStats.pending || 0}}</text>
+      <text class="stat-text">待处理</text>
+    </view>
+    <view class="brutal-card stat-brutal-card blue" bindtap="goOrders" data-tab="2">
+      <text class="stat-num">{{orderStats.processing || 0}}</text>
+      <text class="stat-text">打印中</text>
+    </view>
+    <view class="brutal-card stat-brutal-card green" bindtap="goOrders" data-tab="3">
+      <text class="stat-num">{{orderStats.ready || 0}}</text>
+      <text class="stat-text">待取件</text>
+    </view>
+    <view class="brutal-card stat-brutal-card pink" bindtap="goOrders" data-tab="4">
+      <text class="stat-num">{{orderStats.completed || 0}}</text>
+      <text class="stat-text">已完成</text>
+    </view>
+  </view>
+
+  <!-- Menu List -->
+  <view class="brutal-card menu-brutal-card">
+    <view class="menu-brutal-item" bindtap="goHistory">
+      <text class="menu-emoji">📦</text>
+      <text class="menu-brutal-text">历史订单</text>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+    <view class="brutal-divider"></view>
+    <view class="menu-brutal-item" bindtap="goLocation">
+      <text class="menu-emoji">📍</text>
+      <text class="menu-brutal-text">附近网点</text>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- Customer Service Section -->
+  <view class="section-header">
+    <text class="section-title">客服中心</text>
+  </view>
+  
+  <view class="brutal-card menu-brutal-card">
+    <view class="menu-brutal-item" bindtap="showRefund">
+      <text class="menu-emoji">💰</text>
+      <view class="menu-content">
+        <text class="menu-brutal-text">待取订单退款</text>
+        <text class="menu-desc">在线申请退款服务</text>
+      </view>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+    <view class="brutal-divider"></view>
+    <view class="menu-brutal-item" bindtap="showOnlineService">
+      <text class="menu-emoji">💬</text>
+      <view class="menu-content">
+        <text class="menu-brutal-text">在线客服</text>
+        <text class="menu-desc">9:00-22:00在线服务</text>
+      </view>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+    <view class="brutal-divider"></view>
+    <view class="menu-brutal-item" bindtap="editPhone">
+      <text class="menu-emoji">📱</text>
+      <view class="menu-content">
+        <text class="menu-brutal-text">绑定手机号</text>
+        <text class="menu-desc">{{userInfo.phone || '未绑定'}}</text>
+      </view>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+    <view class="brutal-divider"></view>
+    <view class="menu-brutal-item" bindtap="callHotline">
+      <text class="menu-emoji">☎️</text>
+      <view class="menu-content">
+        <text class="menu-brutal-text">热线电话</text>
+        <text class="menu-desc">400-778-1811</text>
+      </view>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+    <view class="brutal-divider"></view>
+    <view class="menu-brutal-item" bindtap="showFeedback">
+      <text class="menu-emoji">📝</text>
+      <view class="menu-content">
+        <text class="menu-brutal-text">建议与反馈</text>
+        <text class="menu-desc">你的意见是我们前进的动力</text>
+      </view>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+    <view class="brutal-divider"></view>
+    <view class="menu-brutal-item" bindtap="showSelfService">
+      <text class="menu-emoji">🖨️</text>
+      <view class="menu-content">
+        <text class="menu-brutal-text">推荐安装自助打印机</text>
+        <text class="menu-desc">支持无人值守，24小时服务</text>
+      </view>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- Settings Section -->
+  <view class="section-header">
+    <text class="section-title">设置</text>
+  </view>
+  
+  <view class="brutal-card menu-brutal-card">
+    <view class="menu-brutal-item" bindtap="openAdminPanel">
+      <text class="menu-emoji">🛠️</text>
+      <view class="menu-content">
+        <text class="menu-brutal-text">管理后台</text>
+        <text class="menu-desc">门店/管理员专用</text>
+      </view>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+    <view class="brutal-divider"></view>
+    <view class="menu-brutal-item" bindtap="logout">
+      <text class="menu-emoji">🚪</text>
+      <text class="menu-brutal-text">清除个人信息</text>
+      <text class="menu-brutal-arrow">›</text>
+    </view>
+  </view>
+</view>

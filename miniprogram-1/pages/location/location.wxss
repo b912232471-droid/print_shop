@@ -1,0 +1,226 @@
+page {
+  background: transparent;
+  height: 100%;
+}
+
+.location-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.map-container {
+  height: 50vh;
+  min-height: 50vh;
+  max-height: 50vh;
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 22rpx;
+  overflow: hidden;
+  margin: 0 24rpx;
+  box-shadow: 0 16rpx 32rpx rgba(15, 23, 42, 0.12);
+}
+
+.store-map {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.relocate-btn {
+  position: absolute;
+  right: 20rpx;
+  bottom: 20rpx;
+  width: 88rpx;
+  height: 88rpx;
+  background: linear-gradient(135deg, #5c7cfa, #7dd3fc);
+  border-radius: 22rpx;
+  box-shadow: 0 12rpx 24rpx rgba(92, 124, 250, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  color: #fff;
+  font-size: 44rpx;
+}
+
+.stores-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24rpx 0 24rpx;
+}
+
+.search-box {
+  position: relative;
+  margin: 12rpx 0;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2rpx solid #d7e3ff;
+  border-radius: 18rpx;
+  padding: 20rpx 80rpx 20rpx 24rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1f2937;
+  box-shadow: 0 10rpx 24rpx rgba(15, 23, 42, 0.08);
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.search-icon {
+  position: absolute;
+  right: 28rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32rpx;
+  color: #5c7cfa;
+}
+
+.list-header {
+  padding: 6rpx 0 12rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-title {
+  font-size: 32rpx;
+  font-weight: 900;
+  color: #1f2937;
+}
+
+.list-count {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.scroll-list {
+  flex: 1;
+}
+
+.store-card {
+  margin-bottom: 16rpx;
+  padding: 18rpx;
+  display: flex;
+  gap: 16rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2rpx solid #d7e3ff;
+  border-radius: 18rpx;
+  box-shadow: 0 14rpx 28rpx rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.store-card.active {
+  border-color: #5c7cfa;
+  box-shadow: 0 16rpx 30rpx rgba(92, 124, 250, 0.22);
+  transform: translateY(-4rpx);
+}
+
+.store-image-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.store-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.store-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  min-width: 0;
+}
+
+.store-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.store-device-code { font-size: 20rpx; font-weight: 700; color: #94a3b8; }
+.store-name { font-size: 28rpx; font-weight: 900; color: #111827; }
+.store-distance { font-size: 20rpx; color: #5c7cfa; margin-left: auto; }
+
+.store-address {
+  font-size: 22rpx;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.store-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  flex: 1;
+}
+
+.service-tag {
+  background: #f4f7ff;
+  border: 2rpx solid #d7e3ff;
+  color: #1f2937;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.store-actions {
+  display: flex;
+  gap: 10rpx;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 12rpx 14rpx;
+  min-width: 92rpx;
+  background: #f8fafc;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 14rpx;
+  color: #1f2937;
+  font-weight: 800;
+  box-shadow: 0 8rpx 18rpx rgba(15, 23, 42, 0.08);
+}
+
+.action-btn-primary {
+  background: linear-gradient(135deg, #5c7cfa, #7dd3fc);
+  color: #fff;
+  border: none;
+}
+
+.action-icon { font-size: 30rpx; }
+.action-label { font-size: 20rpx; }
+
+.bottom-placeholder {
+  height: calc(140rpx + env(safe-area-inset-bottom));
+}

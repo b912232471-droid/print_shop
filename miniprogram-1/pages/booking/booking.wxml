@@ -1,0 +1,114 @@
+<glass-nav title="预约下单"></glass-nav>
+<view class="page-shell booking-page">
+  <view class="section-head motion-fade-up">
+    <text class="section-title">预约打印</text>
+    <text class="section-subtitle">文件上传 · 数量 · 门店 · 时段</text>
+  </view>
+
+  <!-- Service summary -->
+  <view class="glass-card info-card card-pressable motion-fade-up motion-delay-1">
+    <view class="info-left">
+      <text class="info-emoji">📦</text>
+      <view class="info-text">
+        <text class="info-title">{{serviceName}}</text>
+        <text class="info-sub">￥{{price}} / 基础起步价</text>
+      </view>
+    </view>
+    <view class="info-tag">价格透明</view>
+  </view>
+
+  <!-- Upload -->
+  <view class="glass-card upload-card card-pressable motion-fade-up motion-delay-2" bindtap="chooseFile">
+    <view class="card-head">
+      <text class="card-title">上传文件</text>
+      <text class="card-tip">支持 PDF / 图片 / Word</text>
+    </view>
+    <view wx:if="{{!fileName}}" class="upload-empty">
+      <text class="upload-icon">🗂️</text>
+      <text class="upload-desc">点我选择文件，自动识别尺寸与单双面</text>
+    </view>
+    <view wx:else class="upload-selected">
+      <text class="upload-icon">📄</text>
+      <view class="upload-meta">
+        <text class="upload-name">{{fileName}}</text>
+        <text class="upload-tag">已选择 · 可再次点击替换</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Counter -->
+  <view class="glass-card counter-card card-pressable motion-fade-up motion-delay-3">
+    <view class="card-head">
+      <text class="card-title">打印份数</text>
+      <text class="card-tip">默认单面 · 可在下单后细调</text>
+    </view>
+    <view class="counter">
+      <button class="counter-btn" bindtap="decreaseCount">−</button>
+      <text class="counter-num">{{count}}</text>
+      <button class="counter-btn" bindtap="increaseCount">+</button>
+    </view>
+  </view>
+
+  <!-- Store -->
+  <view class="glass-card picker-card card-pressable motion-fade-up motion-delay-4">
+    <view class="card-head">
+      <text class="card-title">选择门店</text>
+      <text class="card-tip">就近取件更快</text>
+    </view>
+    <picker mode="selector" range="{{stores}}" range-key="shortName" value="{{selectedStoreIndex}}" bindchange="onStoreChange">
+      <view class="picker-row">
+        <text class="picker-label">门店</text>
+        <view class="picker-value">
+          <text>{{selectedStore.shortName || '请选择'}}</text>
+          <text class="picker-arrow">↗</text>
+        </view>
+      </view>
+    </picker>
+    <view class="store-brief" wx:if="{{selectedStore.shortName}}">
+      <text>📍 {{selectedStore.address}}</text>
+    </view>
+  </view>
+
+  <!-- Time -->
+  <view class="glass-card picker-card card-pressable motion-fade-up motion-delay-4">
+    <view class="card-head">
+      <text class="card-title">预约时间</text>
+      <text class="card-tip">预留机器档期，减少等候</text>
+    </view>
+    <picker mode="date" value="{{appointDate}}" start="{{today}}" bindchange="onDateChange">
+      <view class="picker-row">
+        <text class="picker-label">日期</text>
+        <view class="picker-value">
+          <text>{{appointDate || '请选择'}}</text>
+          <text class="picker-arrow">↗</text>
+        </view>
+      </view>
+    </picker>
+    <view class="divider"></view>
+    <picker mode="time" value="{{appointTime}}" bindchange="onTimeChange">
+      <view class="picker-row">
+        <text class="picker-label">时间</text>
+        <view class="picker-value">
+          <text>{{appointTime || '请选择'}}</text>
+          <text class="picker-arrow">↗</text>
+        </view>
+      </view>
+    </picker>
+  </view>
+
+  <!-- Total -->
+  <view class="glass-card total-card motion-fade-up motion-delay-3">
+    <view class="total-row">
+      <text class="total-label">合计</text>
+      <text class="total-amount">￥{{totalPrice}}</text>
+    </view>
+    <text class="total-hint">价格按门店最终报价为准，含基础服务</text>
+  </view>
+
+  <!-- Submit -->
+  <view class="submit-wrap">
+    <button class="submit-btn" bindtap="submitOrder">
+      确认预约
+    </button>
+  </view>
+</view>

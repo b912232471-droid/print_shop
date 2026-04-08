@@ -1,0 +1,110 @@
+/* Neobrutalism Global Styles for Admin */
+
+/* 覆盖Element Plus默认样式 */
+:root {
+  --el-color-primary: #fbbf24;
+  --el-border-radius-base: 4px;
+}
+
+/* Brutal Card */
+.el-card {
+  border: 5px solid #000 !important;
+  box-shadow: 8px 8px 0 #000 !important;
+  border-radius: 0 !important;
+}
+
+/* Brutal Button */
+.el-button {
+  border: 4px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 4px !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  transition: all 0.15s !important;
+}
+
+.el-button:active {
+  box-shadow: 2px 2px 0 #000 !important;
+  transform: translate(2px, 2px) !important;
+}
+
+.el-button--primary {
+  background: #fbbf24 !important;
+  color: #000 !important;
+  border-color: #000 !important;
+}
+
+.el-button--success {
+  background: #34d399 !important;
+  color: #000 !important;
+}
+
+.el-button--danger {
+  background: #ef4444 !important;
+  color: #fff !important;
+}
+
+.el-button--info {
+  background: #60a5fa !important;
+  color: #000 !important;
+}
+
+/* Brutal Input */
+.el-input__wrapper {
+  border: 4px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+}
+
+/* Brutal Select */
+.el-select .el-input__wrapper {
+  border: 4px solid #000 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+}
+
+/* Brutal Tag */
+.el-tag {
+  border: 3px solid #000 !important;
+  border-radius: 4px !important;
+  font-weight: 900 !important;
+  font-size: 12px !important;
+}
+
+/* Brutal Table */
+.el-table {
+  border: 5px solid #000 !important;
+  box-shadow: 8px 8px 0 #000 !important;
+}
+
+.el-table th {
+  background: #1a1a1a !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  border-bottom: 5px solid #000 !important;
+}
+
+.el-table td {
+  border-bottom: 2px solid #e5e7eb !important;
+}
+
+/* Brutal Dialog */
+.el-dialog {
+  border: 6px solid #000 !important;
+  box-shadow: 12px 12px 0 #000 !important;
+  border-radius: 8px !important;
+}
+
+.el-dialog__header {
+  background: #fbbf24;
+  border-bottom: 5px solid #000;
+  padding: 20px;
+}
+
+.el-dialog__title {
+  font-weight: 900 !important;
+  color: #000 !important;
+  text-transform: uppercase !important;
+}
+
+

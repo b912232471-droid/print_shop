@@ -1,0 +1,127 @@
+/* Nova Print - Global look & feel */
+page {
+  min-height: 100vh;
+  background:
+    radial-gradient(140% 140% at 8% 12%, rgba(209, 244, 234, 0.75) 0%, transparent 55%),
+    radial-gradient(120% 120% at 90% 8%, rgba(214, 232, 255, 0.75) 0%, transparent 60%),
+    #fdfdfc;
+  color: #0f172a;
+  font-family: "SF Pro Rounded", "PingFang SC", "HarmonyOS Sans", "Helvetica Neue", sans-serif;
+}
+
+/* Button Reset */
+button {
+  border-radius: 0;
+  font-family: inherit;
+  border: none;
+  background: transparent;
+}
+
+button::after {
+  border: none;
+}
+
+/* Typography defaults */
+text {
+  font-weight: 700;
+}
+
+/* Layout helpers */
+.page-shell {
+  min-height: 100vh;
+  padding: 32rpx 28rpx;
+  padding-bottom: calc(260rpx + env(safe-area-inset-bottom));
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 28rpx 0 16rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 900;
+  letter-spacing: -0.5rpx;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #556070;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 10rpx 20rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2rpx solid #0f172a;
+  border-radius: 40rpx;
+  font-size: 22rpx;
+  font-weight: 800;
+  box-shadow: 6rpx 6rpx 0 #0f172a10;
+}
+
+/* Cards */
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2rpx solid #d7e3ff;
+  border-radius: 22rpx;
+  box-shadow: 0 16rpx 36rpx rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.card-pressable {
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card-pressable:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 12rpx 24rpx rgba(15, 23, 42, 0.12);
+}
+
+/* Motion presets */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.18); }
+  50% { box-shadow: 0 0 0 14rpx rgba(99, 102, 241, 0); }
+}
+
+.motion-fade-up { animation: fadeUp 0.6s ease forwards; }
+.motion-delay-1 { animation-delay: 0.06s; }
+.motion-delay-2 { animation-delay: 0.12s; }
+.motion-delay-3 { animation-delay: 0.18s; }
+.motion-delay-4 { animation-delay: 0.24s; }
+.motion-float { animation: floatY 5.5s ease-in-out infinite; }
+.motion-pulse { animation: pulseGlow 2.8s ease-in-out infinite; }
+
+/* Utility chips */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.badge-success { background: #ecfdf3; color: #15803d; }
+.badge-info { background: #e0f2fe; color: #075985; }
+.badge-warn { background: #fff7ed; color: #c2410c; }
+
+/* global spacer for custom nav */

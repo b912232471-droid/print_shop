@@ -1,0 +1,16 @@
+<view class="dock">
+  <view
+    class="dock-item {{selected === index ? 'active' : ''}}"
+    wx:for="{{list}}"
+    wx:key="index"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <view class="icon-pill">
+      <text class="tab-emoji">{{item.icon}}</text>
+      <view class="badge" wx:if="{{item.badge && item.badge > 0}}">{{item.badge}}</view>
+    </view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

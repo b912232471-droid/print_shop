@@ -1,0 +1,22 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.example:printshop >------------------------
+[INFO] Building printshop 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ printshop ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ printshop ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 35 source files with javac [debug parameters release 17] to target\classes
+[INFO] /C:/Users/lihaoguang/黑马程序课代码收录/打印平台/打印/backend/printshop/src/main/java/com/example/printshop/controller/WxLoginController.java: C:\Users\lihaoguang\黑马程序课代码收录\打印平台\打印\backend\printshop\src\main\java\com\example\printshop\controller\WxLoginController.java使用了未经检查或不安全的操作。
+[INFO] /C:/Users/lihaoguang/黑马程序课代码收录/打印平台/打印/backend/printshop/src/main/java/com/example/printshop/controller/WxLoginController.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.141 s
+[INFO] Finished at: 2026-04-08T13:48:31+08:00
+[INFO] ------------------------------------------------------------------------

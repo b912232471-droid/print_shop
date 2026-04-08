@@ -1,0 +1,103 @@
+﻿<glass-nav title="在线去水印"></glass-nav>
+<view class="wm-page page-shell">
+  <view class="bg-orb bg-orb-a"></view>
+  <view class="bg-orb bg-orb-b"></view>
+
+  <view class="glass-card wm-hero motion-fade-up">
+    <view class="hero-top">
+      <view class="hero-pills">
+        <text class="hero-pill">安全代理</text>
+        <text class="hero-pill">HTTPS</text>
+        <text class="hero-pill">秒级解析</text>
+      </view>
+      <view class="hero-mark">PRO</view>
+    </view>
+    <view class="hero-title">粘贴链接，输出无水印资源</view>
+    <view class="hero-desc">支持视频与图集链接，解析后可直接预览、复制、保存到相册。</view>
+    <view class="hero-flow">
+      <view class="flow-node">1 贴链接</view>
+      <view class="flow-line"></view>
+      <view class="flow-node">2 智能解析</view>
+      <view class="flow-line"></view>
+      <view class="flow-node">3 保存结果</view>
+    </view>
+  </view>
+
+  <view class="glass-card wm-form motion-fade-up motion-delay-1">
+    <view class="field">
+      <text class="field-label">原始链接</text>
+      <input class="field-input field-input-main" placeholder="粘贴视频/图集链接" value="{{urlInput}}" bindinput="onUrlChange" />
+    </view>
+
+    <view class="field-grid">
+      <view class="field field-switch">
+        <view>
+          <text class="field-label">区分标题/文案</text>
+          <text class="field-sub">平台支持时返回标题字段</text>
+        </view>
+        <switch checked="{{isTitle}}" bindchange="onTitleSwitch" color="#5f85ff" />
+      </view>
+    </view>
+
+    <button class="run-btn" loading="{{loading}}" disabled="{{loading || !watermarkEnabled}}" bindtap="handleParse">
+      {{!watermarkEnabled ? '功能未启用' : (loading ? '正在解析…' : '开始去水印')}}
+    </button>
+    <view class="form-note">密钥仅在后端保存并完成鉴权，前端不存储敏感信息。</view>
+  </view>
+
+  <view class="glass-card wm-error motion-fade-up motion-delay-2" wx:if="{{errorMsg}}">
+    <text class="error-text">{{errorMsg}}</text>
+  </view>
+
+  <view class="glass-card wm-result motion-fade-up motion-delay-2" wx:if="{{hasResult}}">
+    <view class="result-head">
+      <view>
+        <text class="result-title">解析结果</text>
+        <text class="result-sub">平台：{{platform || '未知'}}</text>
+      </view>
+      <text class="result-tag">已生成</text>
+    </view>
+
+    <view class="result-item" wx:if="{{title}}">
+      <text class="item-label">标题</text>
+      <text class="item-value">{{title}}</text>
+    </view>
+
+    <view class="result-item result-row" wx:if="{{text}}">
+      <text class="item-label">文案</text>
+      <button class="mini-btn" size="mini" bindtap="copyText">复制文案</button>
+    </view>
+
+    <view class="result-block" wx:if="{{cover}}">
+      <view class="result-row result-actions">
+        <text class="item-label">封面</text>
+        <button class="mini-btn" size="mini" bindtap="onSaveImage" data-url="{{cover}}">保存封面</button>
+      </view>
+      <image class="cover" src="{{cover}}" mode="aspectFill" bindtap="previewImage" bindlongpress="onSaveImage" data-url="{{cover}}" />
+    </view>
+
+    <view class="result-block" wx:if="{{videoList.length}}">
+      <text class="item-label">视频链接</text>
+      <block wx:for="{{videoList}}" wx:key="*this">
+        <view class="link-row">
+          <text class="link-text">{{item}}</text>
+          <button class="mini-btn" size="mini" bindtap="copyUrl" data-url="{{item}}">复制</button>
+          <button class="mini-btn" size="mini" bindtap="onSaveVideo" data-url="{{item}}">保存视频</button>
+        </view>
+      </block>
+    </view>
+
+    <view class="result-block" wx:if="{{imageList.length}}">
+      <view class="result-row result-actions">
+        <text class="item-label">图集</text>
+        <button class="mini-btn" size="mini" bindtap="saveAllImages">保存全部</button>
+      </view>
+      <text class="result-tip">点击预览，长按单张可保存到相册</text>
+      <view class="image-grid">
+        <block wx:for="{{imageList}}" wx:key="*this">
+          <image class="thumb" src="{{item}}" mode="aspectFill" bindtap="previewImage" bindlongpress="onSaveImage" data-url="{{item}}" />
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

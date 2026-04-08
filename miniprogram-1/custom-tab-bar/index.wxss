@@ -1,0 +1,102 @@
+/* Liquid glass dock */
+.dock {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  padding: 18rpx 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 999rpx;
+  box-shadow:
+    0 12rpx 32rpx rgba(0, 0, 0, 0.25),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 1000;
+}
+
+.dock-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  color: #cbd5e1;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.dock-item.active {
+  transform: translateY(-6rpx);
+  color: #e0f2fe;
+}
+
+.icon-pill {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 28rpx;
+  background: radial-gradient(140% 140% at 30% 30%, #38ef7d, #11998e 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 14rpx 28rpx rgba(17, 153, 142, 0.35),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dock-item:nth-child(3) .icon-pill {
+  background: radial-gradient(130% 130% at 30% 30%, #ff9a9e, #f6416c 70%);
+  box-shadow: 0 14rpx 28rpx rgba(246, 65, 108, 0.3);
+}
+
+.dock-item:nth-child(2) .icon-pill {
+  background: radial-gradient(130% 130% at 30% 30%, #90e0ff, #64a1ff 70%);
+  box-shadow: 0 14rpx 28rpx rgba(100, 161, 255, 0.3);
+}
+
+.dock-item:nth-child(4) .icon-pill {
+  background: radial-gradient(130% 130% at 30% 30%, #7bffb7, #2dd4bf 70%);
+  box-shadow: 0 14rpx 28rpx rgba(45, 212, 191, 0.32);
+}
+
+.dock-item.active .icon-pill {
+  transform: translateY(-4rpx) scale(1.05);
+  box-shadow:
+    0 16rpx 32rpx rgba(0, 0, 0, 0.28),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.28);
+}
+
+.tab-emoji {
+  font-size: 46rpx;
+  line-height: 1;
+}
+
+.tab-text {
+  font-size: 22rpx;
+  font-weight: 800;
+  letter-spacing: 0.5rpx;
+}
+
+.badge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background: #ef4444;
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 12rpx rgba(239, 68, 68, 0.28);
+}

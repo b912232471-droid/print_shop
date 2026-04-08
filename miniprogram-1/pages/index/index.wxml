@@ -1,0 +1,120 @@
+﻿<glass-nav title="服务"></glass-nav>
+<view class="page-shell">
+  <!-- Hero -->
+  <view class="glass-card hero-card motion-fade-up">
+    <view class="hero-header" bindtap="goLocation">
+      <view class="pill hero-pill">
+        <text class="pill-icon">📍</text>
+        <text class="pill-text">{{currentStoreName}}</text>
+      </view>
+      <text class="hero-link">切换门店</text>
+    </view>
+    <view class="hero-body">
+      <view class="hero-left">
+        <text class="hero-kicker">即时打印・智能分单</text>
+        <view class="hero-title">把等待时间</view>
+        <view class="hero-title">省给更重要的事</view>
+        <view class="hero-stats">
+          <view class="badge badge-success">排队 {{queueCount}} 单</view>
+          <view class="badge badge-info" wx:if="{{queueCount > 0}}">预计 {{minWaitTime}}-{{maxWaitTime}} 分</view>
+          <view class="badge badge-info" wx:else>可立即打印</view>
+        </view>
+      </view>
+      <view class="hero-visual motion-float">
+        <view class="orb orb-blue"></view>
+        <view class="orb orb-amber"></view>
+        <text class="hero-emoji">🖨️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Queue ticker -->
+  <view class="glass-card queue-card motion-fade-up motion-delay-1">
+    <view class="queue-row">
+      <view>
+        <text class="queue-label">当前进度</text>
+        <view class="queue-progress">
+          <view class="queue-fill" style="width: {{queueCount > 0 ? 70 : 100}}%;"></view>
+        </view>
+      </view>
+      <view class="queue-meta">
+        <text class="queue-number">{{queueCount}}</text>
+        <text class="queue-desc">待处理</text>
+      </view>
+    </view>
+    <view class="queue-foot">
+      <text wx:if="{{queueCount > 0}}">预计 {{minWaitTime}}-{{maxWaitTime}} 分钟出件</text>
+      <text wx:else>机器空闲，上传文件即可开打</text>
+      <view class="queue-pill">极速通道</view>
+    </view>
+  </view>
+
+  <!-- Primary service shortcuts -->
+  <view class="section-head">
+    <text class="section-title">快捷入口</text>
+    <text class="section-subtitle">常用打印场景</text>
+  </view>
+  <view class="quick-grid">
+    <view class="glass-card quick-card tone-indigo card-pressable motion-fade-up motion-delay-1" bindtap="goCategory" data-category="文档">
+      <text class="quick-icon">🖨</text>
+      <view class="quick-text">
+        <text class="quick-title">文档打印</text>
+        <text class="quick-desc">A4/A3 快速出稿</text>
+      </view>
+    </view>
+    <view class="glass-card quick-card tone-cyan card-pressable motion-fade-up motion-delay-2" bindtap="goCategory" data-category="照片">
+      <text class="quick-icon">📸</text>
+      <view class="quick-text">
+        <text class="quick-title">照片冲印</text>
+        <text class="quick-desc">高保真色彩</text>
+      </view>
+    </view>
+    <view class="glass-card quick-card tone-emerald card-pressable motion-fade-up motion-delay-3" bindtap="goCategory" data-category="证件照">
+      <text class="quick-icon">🪪</text>
+      <view class="quick-text">
+        <text class="quick-title">证件照</text>
+        <text class="quick-desc">即时拍摄&排版</text>
+      </view>
+    </view>
+    <view class="glass-card quick-card tone-amber card-pressable motion-fade-up motion-delay-4" bindtap="goCategory" data-category="复印">
+      <text class="quick-icon">🗃</text>
+      <view class="quick-text">
+        <text class="quick-title">复印 / 扫描</text>
+        <text class="quick-desc">高分辨率批量</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Extended services -->
+  <view class="section-head">
+    <text class="section-title">更多增值</text>
+    <text class="section-subtitle">排版 / 装帧 / 展示</text>
+  </view>
+  <view class="more-grid">
+    <view class="glass-card more-card card-pressable motion-fade-up motion-delay-1" bindtap="showComingSoon">
+      <text class="service-emoji">📝</text>
+      <text class="service-name">简历排版</text>
+    </view>
+    <view class="glass-card more-card card-pressable motion-fade-up motion-delay-2" bindtap="goWatermark">
+      <text class="service-emoji">💧</text>
+      <text class="service-name">在线去水印</text>
+    </view>
+    <view class="glass-card more-card card-pressable motion-fade-up motion-delay-3" bindtap="showComingSoon">
+      <text class="service-emoji">🖼️</text>
+      <text class="service-name">海报展板</text>
+    </view>
+    <view class="glass-card more-card card-pressable motion-fade-up motion-delay-4" bindtap="showComingSoon">
+      <text class="service-emoji">✂️</text>
+      <text class="service-name">异形裁切</text>
+    </view>
+  </view>
+
+  <!-- Action CTA -->
+  <view class="cta card-pressable motion-fade-up motion-delay-2" bindtap="showComingSoon">
+    <view class="cta-text">
+      <text class="cta-title">上传文件 · 一键下单</text>
+      <text class="cta-desc">自动识别尺寸、双面、彩黑建议</text>
+    </view>
+    <view class="cta-badge motion-pulse">Beta</view>
+  </view>
+</view>
